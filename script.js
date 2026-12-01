@@ -1,6 +1,7 @@
-// Wedding details live in one place so the invitation is easy to personalize.
+// Event details live in one place so the invitation is easy to update.
 const wedding = {
-  date: new Date('2026-10-17T16:00:00-07:00'),
+  // Engagement: Saturday, 2 January 2027, 11:30 AM India time
+  date: new Date('2027-01-02T11:30:00+05:30'),
 };
 
 const intro = document.querySelector('#intro');
@@ -13,8 +14,8 @@ function updateAudioControl() {
   const isMuted = audio.muted || audio.paused;
   audioToggle.classList.toggle('is-muted', isMuted);
   audioToggle.setAttribute('aria-pressed', String(!isMuted));
-  audioToggle.setAttribute('aria-label', isMuted ? 'Play wedding music' : 'Mute wedding music');
-  audioToggle.title = isMuted ? 'Play wedding music' : 'Mute wedding music';
+  audioToggle.setAttribute('aria-label', isMuted ? 'Play music' : 'Mute music');
+  audioToggle.title = isMuted ? 'Play music' : 'Mute music';
 }
 
 audio.addEventListener('play', updateAudioControl);
@@ -22,8 +23,8 @@ audio.addEventListener('pause', updateAudioControl);
 audio.addEventListener('volumechange', updateAudioControl);
 audio.addEventListener('error', () => {
   audioToggle.classList.add('is-muted');
-  audioToggle.setAttribute('aria-label', 'Wedding music is unavailable');
-  audioToggle.title = 'Wedding music is unavailable';
+  audioToggle.setAttribute('aria-label', 'Music is unavailable');
+  audioToggle.title = 'Music is unavailable';
 });
 audioToggle.addEventListener('click', async () => {
   if (audio.paused) {
@@ -37,23 +38,47 @@ audioToggle.addEventListener('click', async () => {
 updateAudioControl();
 
 document.body.style.overflow = 'hidden';
+
+// A few rose petals drift down as the gatefold opens.
+function scatterPetals(count = 26) {
+  const layer = document.querySelector('#petals');
+  if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colours = ['#e9bfb0', '#dca694', '#f1d3c6', '#cf9483', '#efe0cf'];
+  for (let i = 0; i < count; i++) {
+    const petal = document.createElement('span');
+    petal.className = 'petal';
+    petal.style.left = `${Math.random() * 100}%`;
+    petal.style.setProperty('--w', `${8 + Math.random() * 9}px`);
+    petal.style.setProperty('--c', colours[i % colours.length]);
+    petal.style.setProperty('--d', `${4.5 + Math.random() * 3.5}s`);
+    petal.style.setProperty('--delay', `${Math.random() * 1.6}s`);
+    petal.style.setProperty('--x', `${(Math.random() - .5) * 160}px`);
+    petal.style.setProperty('--r', `${(Math.random() > .5 ? 1 : -1) * (300 + Math.random() * 400)}deg`);
+    petal.addEventListener('animationend', () => petal.remove());
+    layer.appendChild(petal);
+  }
+}
+
 openButton.addEventListener('click', () => {
   if (intro.classList.contains('is-opening')) return;
   intro.classList.add('is-opening');
+  scatterPetals();
   audio.play().then(() => {
-    if (audioStatus) audioStatus.textContent = 'Wedding music is playing';
+    if (audioStatus) audioStatus.textContent = 'Music is playing';
     updateAudioControl();
   }).catch(() => {
     if (audioStatus) audioStatus.textContent = 'Tap the headphones to play the music';
     updateAudioControl();
   });
   window.setTimeout(() => {
+    document.body.style.overflow = '';
+    window.scrollTo(0, 0);
+    startRings();
+  }, 900);
+  window.setTimeout(() => {
     intro.classList.add('is-done');
     intro.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    document.querySelector('#home').scrollIntoView({ behavior: 'smooth' });
-    startRings();
-  }, 850);
+  }, 1950);
 });
 
 // The card can be scratched with a finger or mouse; the button and Enter key
@@ -165,7 +190,7 @@ const fields = {
 function updateCountdown() {
   let remaining = Math.max(0, wedding.date.getTime() - Date.now());
   const label = document.querySelector('#countdown-label');
-  if (label) label.textContent = remaining ? 'COUNTING DOWN TO “I DO”' : 'WE SAID “I DO” · THANK YOU FOR CELEBRATING WITH US';
+  if (label) label.textContent = remaining ? 'COUNTING DOWN TO OUR ENGAGEMENT' : 'THANK YOU FOR BLESSING OUR ENGAGEMENT';
   const day = 86400000;
   const hour = 3600000;
   const minute = 60000;
