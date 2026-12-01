@@ -67,3 +67,16 @@ body.rings-joined .float-ring{opacity:0;transition-duration:.25s}
 @media(prefers-reduced-motion:reduce){.float-ring{display:none}.joined-svg,.ring-photo{opacity:1!important;transform:none!important}}
 
 @media(prefers-reduced-motion:reduce){.medallion-logo{clip-path:none}.petals{display:none}.opener.is-opening .gate{transform:none;opacity:0}}
+
+/* Ring section in the invitation palette: warm ivory centre fading to dusty rose */
+.rings-journey{background:radial-gradient(ellipse at 50% 36%,#fbf5ec 0,#f1e2d6 48%,#e2c6b8 100%);color:var(--ink)}
+.rings-journey:before{content:"";position:absolute;inset:14px;border:1px solid #b9977d55;pointer-events:none}
+.rings-journey>.eyebrow{color:var(--sage)}
+.rings-journey h2{color:#865b49}
+.ring-slot{background:radial-gradient(circle,#fff8e8 0,#fff8e800 68%)}
+.joined-svg{filter:drop-shadow(0 8px 12px #7a523040)}
+@keyframes ring-glow{0%{filter:drop-shadow(0 8px 12px #7a523040) drop-shadow(0 0 0 #e8b95a00)}35%{filter:drop-shadow(0 8px 12px #7a523040) drop-shadow(0 0 16px #e8b95acc)}100%{filter:drop-shadow(0 8px 12px #7a523040) drop-shadow(0 0 5px #e8b95a66)}}
+.sparkle{color:#c9953f;text-shadow:0 0 6px #f3d58f}
+.ring-photo img{box-shadow:0 14px 30px #6b4a3a33;border:6px solid #fffaf2;outline:1px solid #d6bfa6}
+.ring-caption{color:var(--clay)}
+.rings-floral{position:absolute;pointer-events:none;opacity:.32}.rings-floral-tr{top:-8px;right:-12px;width:min(44vw,240px)}.rings-floral-bl{bottom:-8px;left:-12px;width:min(40vw,220px)}.rings-journey>:not(.rings-floral){position:relative}
