@@ -59,10 +59,16 @@ function scatterPetals(count = 26) {
   }
 }
 
-openButton.addEventListener('click', () => {
-  if (intro.classList.contains('is-opening')) return;
-  intro.classList.add('is-opening');
-  scatterPetals();
+// Opening: guests pull a tail of the ribbon (or tap / press Enter) to untie it.
+// The bow slips loose, the ribbon falls away and the gatefold swings open.
+const ribbon = document.querySelector('#ribbon');
+let untied = false;
+let pullStart = null;
+
+// Mobile browsers only allow audio to start on a tap or finger-lift, so this
+// is called again when the finger lifts after a pull.
+function startMusic() {
+  if (!audio.paused) return;
   audio.play().then(() => {
     if (audioStatus) audioStatus.textContent = 'Music is playing';
     updateAudioControl();
@@ -70,16 +76,59 @@ openButton.addEventListener('click', () => {
     if (audioStatus) audioStatus.textContent = 'Tap the headphones to play the music';
     updateAudioControl();
   });
+}
+
+function openInvitation() {
+  if (untied) return;
+  untied = true;
+  ribbon.style.setProperty('--pull', '0px');
+  intro.classList.add('is-untying');
+  startMusic();
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const untieTime = reduce ? 150 : 1450;
+  window.setTimeout(() => {
+    intro.classList.add('is-opening');
+    scatterPetals();
+  }, untieTime);
   window.setTimeout(() => {
     document.body.style.overflow = '';
     window.scrollTo(0, 0);
     startRings();
-  }, 900);
+  }, untieTime + 900);
   window.setTimeout(() => {
     intro.classList.add('is-done');
     intro.setAttribute('aria-hidden', 'true');
-  }, 1950);
+  }, untieTime + 1950);
+}
+
+openButton.addEventListener('pointerdown', (event) => {
+  if (untied) return;
+  pullStart = event.clientY;
+  openButton.setPointerCapture?.(event.pointerId);
 });
+openButton.addEventListener('pointermove', (event) => {
+  if (pullStart === null || untied) return;
+  const pull = Math.max(0, event.clientY - pullStart);
+  ribbon.style.setProperty('--pull', `${Math.min(pull * .5, 22)}px`);
+  if (pull > 40) {
+    pullStart = null;
+    openInvitation();
+  }
+});
+const endPull = () => {
+  if (pullStart === null) {
+    if (untied) startMusic();
+    return;
+  }
+  pullStart = null;
+  openInvitation(); // a simple tap unties it too
+};
+openButton.addEventListener('pointerup', endPull);
+openButton.addEventListener('pointercancel', () => {
+  pullStart = null;
+  ribbon.style.setProperty('--pull', '0px');
+});
+openButton.addEventListener('click', openInvitation); // keyboard (Enter / Space)
 
 // The card can be scratched with a finger or mouse; the button and Enter key
 // provide the same reveal for guests who prefer not to use a scratch gesture.
