@@ -54,14 +54,40 @@
     </div>
     <div class="opener-centre">
       <p class="opener-verse">“Therefore, what God has joined together,<br>let no one separate.”<small>MARK 10:9</small></p>
-      <button class="medallion" id="open-invitation" type="button" aria-label="Open your engagement invitation">
+      <div class="medallion" aria-hidden="true">
         <span class="medallion-ring"></span>
-        <svg class="medallion-logo" viewBox="0 0 1872 1676" aria-hidden="true"><use href="#rj-logo"/></svg>
-        <span class="medallion-shine" aria-hidden="true"></span>
-      </button>
+        <svg class="medallion-logo" viewBox="0 0 1872 1676"><use href="#rj-logo"/></svg>
+        <span class="medallion-shine"></span>
+      </div>
       <p class="opener-names">Rincy <i>&amp;</i> Jobin</p>
       <p class="opener-date">ENGAGEMENT · 02 · 01 · 2027</p>
-      <span class="opener-hint">TAP THE MONOGRAM TO OPEN</span>
+      <div class="ribbon" id="ribbon">
+        <span class="band band-left" aria-hidden="true"></span>
+        <span class="band band-right" aria-hidden="true"></span>
+        <svg class="bow" viewBox="0 0 200 130" aria-hidden="true">
+          <defs>
+            <linearGradient id="satin" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ecc3b5"/><stop offset=".42" stop-color="#cf917f"/>
+              <stop offset=".58" stop-color="#b9715f"/><stop offset="1" stop-color="#dfa898"/>
+            </linearGradient>
+            <linearGradient id="satin-dark" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c78471"/><stop offset=".5" stop-color="#a45f4e"/><stop offset="1" stop-color="#c88573"/>
+            </linearGradient>
+          </defs>
+          <g class="tails">
+            <path class="tail tail-left" d="M94.5 47.6 L105.5 52.4 L75.5 122.4 L73.2 112.6 L64.5 117.6 Z" fill="url(#satin-dark)"/>
+            <path class="tail tail-right" d="M105.5 47.6 L94.5 52.4 L124.5 122.4 L126.8 112.6 L135.5 117.6 Z" fill="url(#satin-dark)"/>
+          </g>
+          <g class="loops">
+            <path class="loop" pathLength="100" d="M100 46 C80 8 20 10 22 46 C24 82 80 84 100 46 C120 8 180 10 178 46 C176 82 120 84 100 46" fill="none" stroke="#9b5847" stroke-opacity=".45" stroke-width="15.5" stroke-linejoin="round"/>
+            <path class="loop" pathLength="100" d="M100 46 C80 8 20 10 22 46 C24 82 80 84 100 46 C120 8 180 10 178 46 C176 82 120 84 100 46" fill="none" stroke="url(#satin)" stroke-width="13" stroke-linejoin="round"/>
+            <path class="loop" pathLength="100" d="M100 46 C80 8 20 10 22 46 C24 82 80 84 100 46 C120 8 180 10 178 46 C176 82 120 84 100 46" fill="none" stroke="#fbe3d8" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/>
+          </g>
+          <rect class="knot" x="90" y="34" width="20" height="24" rx="6" fill="url(#satin-dark)" stroke="#d9b67a" stroke-width=".8"/>
+        </svg>
+        <button class="ribbon-pull" id="open-invitation" type="button" aria-label="Untie the ribbon to open your invitation"></button>
+      </div>
+      <span class="opener-hint">PULL THE RIBBON TO OPEN <b aria-hidden="true">↓</b></span>
     </div>
   </section>
   <div class="petals" id="petals" aria-hidden="true"></div>
@@ -102,13 +128,11 @@
       <h2>Our next chapter<br>begins <em>with you.</em></h2>
       <div class="divider"><span>✿</span></div>
       <p class="hosts">Mr. Joseph Wels &amp; Mrs. Shyja Joseph</p>
-      <p class="address">Maliyakkal House, Edappally Toll, Kochi</p>
       <p class="body-copy">cordially request your esteemed presence along with your family on the auspicious occasion of the Engagement ceremony of</p>
       <p class="couple-name">Rincy M. Joseph</p>
       <p class="couple-amp">&amp;</p>
       <p class="couple-name">Jobin Wilfred</p>
       <p class="hosts hosts-small">S/o. Mr. Wilfred S. &amp; Mrs. Beena Wilfred</p>
-      <p class="address">Puliveliyil House, Elappara, Idukki</p>
     </section>
 
     <section class="quote-band">
