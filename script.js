@@ -259,6 +259,8 @@ const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 function setJoined(joined) {
   document.body.classList.toggle('rings-joined', joined);
   ringSection.classList.toggle('rings-joined', joined);
+  // Once the rings have joined, the save-the-date poster plays and stays.
+  if (joined) document.querySelector('#poster')?.classList.add('is-in');
 }
 
 function startRings() {
@@ -344,17 +346,12 @@ reduceMotion.addEventListener?.('change', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Save-the-date poster: play the entrance when it scrolls into view, and
+// Save-the-date poster card: it plays its entrance the moment the rings join
+// (see setJoined), and
 // move the background and the couple at slightly different speeds.
 // ---------------------------------------------------------------------------
 const poster = document.querySelector('#poster');
 if (poster) {
-  new IntersectionObserver((entries, obs) => {
-    if (entries[0].isIntersecting) {
-      poster.classList.add('is-in');
-      obs.disconnect();
-    }
-  }, { threshold: .35 }).observe(poster);
 
   let posterQueued = false;
   const drawPoster = () => {

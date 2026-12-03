@@ -169,3 +169,22 @@ body.rings-joined .float-ring{opacity:0;transition-duration:.25s}
 @keyframes dust-rise{0%{transform:translateY(0) translateX(0);opacity:0}12%{opacity:.9}100%{transform:translateY(-90svh) translateX(18px);opacity:0}}
 @media(min-width:700px){.poster-bg img{object-position:50% 24%}}
 @media(prefers-reduced-motion:reduce){.poster *{transition:none!important;animation:none!important}.poster-bg img{opacity:.94;transform:none}.poster-leak,.poster-std,.poster-date,.poster-couple,.poster-tag{opacity:1}.poster-names span,.poster-names i{opacity:1;filter:none;transform:none}.poster-couple{transform:none}.poster-tag{letter-spacing:.5em}}
+
+/* Poster as a framed card under the joined rings (keeps the page short) */
+.rings-journey{padding-top:9svh}
+.rings-journey .ring-slot{margin:5svh auto 3svh}
+.poster-card{width:min(88vw,400px);height:auto;min-height:0;max-height:none;aspect-ratio:9/15;flex:none;margin:1svh auto 0;border-radius:16px;border:6px solid #fffaf2;outline:1px solid #d6bfa6;box-shadow:0 24px 48px #6b4a3a33,0 3px 10px #6b4a3a1f;opacity:0;transform:translateY(34px) scale(.97);transition:opacity 1s ease .3s,transform 1.2s cubic-bezier(.2,.8,.2,1) .3s}
+.poster-card.is-in{opacity:1;transform:none}
+.poster-card .poster-title{top:6%}
+.poster-card .poster-names{font-size:clamp(44px,12.5vw,62px)}
+.poster-card .poster-std{font-size:clamp(14px,3.8vw,18px);margin-top:10px}
+.poster-card .poster-date{font-size:clamp(22px,6vw,28px)}
+.poster-card .poster-couple{height:44%;max-width:78%;bottom:11%}
+.poster-card .poster-tag{bottom:5%;font-size:11px}
+.poster-card .poster-names span:first-child{transition-delay:1s}.poster-card .poster-names i{transition-delay:1.2s}.poster-card .poster-names span:last-child{transition-delay:1.4s}
+.poster-card .poster-std{transition-delay:1.7s}.poster-card .poster-date{transition-delay:1.9s}
+.poster-card .poster-couple{transition-delay:1.2s,1.2s}
+.poster-card .poster-tag{transition-delay:2.2s,2.2s}
+.poster-card .poster-bg img{transition-delay:.4s,.4s}
+@keyframes dust-rise{0%{transform:translateY(0) translateX(0);opacity:0}12%{opacity:.9}100%{transform:translateY(-560px) translateX(18px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.poster-card{opacity:1;transform:none}}
