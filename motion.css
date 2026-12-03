@@ -128,28 +128,37 @@ body.rings-joined .float-ring{opacity:0;transition-duration:.25s}
 .ribbon-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:21;pointer-events:none;opacity:0;animation:ribbon-fade 1s ease 2s forwards}
 @keyframes ribbon-fade{to{opacity:1}}
 
-/* ---------- Couple photos in arched frames: they glide in from both sides once the rings join ---------- */
-.couple-gallery{--w:min(84vw,340px);position:relative;width:var(--w);height:calc(var(--w) * .86);margin:2svh auto 0;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
-.couple-gallery:focus-visible{outline:2px solid var(--sage);outline-offset:10px;border-radius:12px}
-.arch{position:absolute;left:0;top:0;width:60%;aspect-ratio:4/5;margin:0;padding:6px;background:#fffaf2;border-radius:999px 999px 14px 14px;box-shadow:0 18px 34px #6b4a3a38,0 2px 6px #6b4a3a22;outline:1px solid #d6bfa6;opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .8s ease,filter .7s ease;will-change:transform}
-.arch:after{content:"";position:absolute;inset:12px;border:1px solid #f1dfb8cc;border-radius:999px 999px 8px 8px;pointer-events:none}
-.arch img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:999px 999px 9px 9px;animation:ken-burns 16s ease-in-out infinite alternate}
-.arch-b img{animation-delay:-8s}
-.is-front{z-index:2;transform:translate(-80%,22%) rotate(-14deg)}
-.is-back{z-index:1;transform:translate(150%,6%) rotate(14deg)}
-.rings-joined .arch{opacity:1}
-.rings-joined .is-front{transform:translate(3%,12%) rotate(-3deg);transition-delay:.45s}
-.rings-joined .is-back{transform:translate(64%,0) rotate(4deg);filter:saturate(.88) brightness(.95);transition-delay:.6s}
-.rings-joined .is-front.is-leaving{transform:translate(-34%,8%) rotate(-11deg);transition:transform .38s ease-in;transition-delay:0s}
-.rings-joined .couple-gallery.is-settling .arch{transition-delay:0s}
-.gallery-heart{position:absolute;z-index:3;left:calc(50% - 19px);bottom:-5%;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#fffaf2;color:#b88a45;font-size:18px;box-shadow:0 6px 14px #6b4a3a30;outline:1px solid #d6bfa6;opacity:0;transform:scale(.4);transition:opacity .5s ease 1.2s,transform .6s cubic-bezier(.3,1.6,.5,1) 1.2s}
-.rings-joined .gallery-heart{opacity:1;transform:none}
-.gallery-hint{font:500 9px var(--sans);letter-spacing:.24em;color:var(--sage);margin:5svh 0 0;opacity:0;transition:opacity .6s ease 1.5s}
-.couple-script{font:clamp(40px,11vw,52px)/1 "Great Vibes",var(--script);color:var(--clay);margin:14px 0 0;opacity:0;transform:translateY(10px);transition:opacity .8s ease 1.3s,transform .8s ease 1.3s}
-.couple-script i{font:italic 22px var(--serif);color:var(--sage);padding:0 6px}
-.rings-journey .ring-caption{margin-top:8px;opacity:0;transition:opacity .8s ease 1.5s}
-.rings-joined .gallery-hint,.rings-joined .ring-caption{opacity:1}
-.rings-joined .couple-script{opacity:1;transform:none}
-.rings-journey{padding-bottom:80px}
-@keyframes ken-burns{from{transform:scale(1)}to{transform:scale(1.07) translateY(-1.5%)}}
-@media(prefers-reduced-motion:reduce){.arch,.gallery-heart,.gallery-hint,.couple-script,.rings-journey .ring-caption{opacity:1!important;transition:none!important}.is-front{transform:translate(3%,12%) rotate(-3deg)!important}.is-back{transform:translate(64%,0) rotate(4deg)!important}.arch img{animation:none}}
+
+/* Caption under the joined rings */
+.rings-journey .ring-caption{margin-top:6svh;opacity:0;transition:opacity .8s ease .5s}
+.rings-joined .ring-caption{opacity:1}
+
+/* ---------- Our little moments: a pinned arched window, driven by scroll ----------
+   --enter  0→1  the first photo rises into the frame
+   --p      0→1  progress through the whole section (set by script.js) */
+.moments{position:relative;height:320svh;background:linear-gradient(180deg,#e2c6b8 0,#f1e2d6 14%,#f6ece2 50%,#efe0d4 100%)}
+.moments-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px}
+.moments-floral{position:absolute;pointer-events:none;opacity:.28}
+.moments-floral-tr{top:-10px;right:-14px;width:min(46vw,250px);transform:translateY(calc(var(--p,0) * -40px))}
+.moments-floral-bl{bottom:-10px;left:-14px;width:min(42vw,230px);transform:translateY(calc(var(--p,0) * 40px))}
+.moments-eyebrow{margin:0 0 3svh;opacity:var(--enter,0);letter-spacing:.3em}
+.moments-frame{--fw:min(76vw,340px,calc(58svh * .75));position:relative;width:var(--fw);aspect-ratio:3/4;flex:none;border-radius:999px 999px 18px 18px;padding:7px;background:#fffaf2;box-shadow:0 26px 50px #6b4a3a33,0 3px 10px #6b4a3a1f;outline:1px solid #d6bfa6;opacity:var(--enter,0);transform:translateY(calc((1 - var(--enter,0)) * 70px)) scale(calc(.86 + var(--enter,0) * .14))}
+.moments-frame:after{content:"";position:absolute;inset:13px;border:1px solid #f1dfb8;border-radius:999px 999px 10px 10px;pointer-events:none;z-index:4}
+.moments-window{position:relative;width:100%;height:100%;overflow:hidden;border-radius:999px 999px 12px 12px;background:#efe2d6;isolation:isolate}
+.m-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;will-change:transform,clip-path}
+.m-photo-1{transform:scale(var(--s1,1.3)) translateY(var(--y1,0%))}
+.m-photo-2{z-index:2;clip-path:circle(var(--r2,0px) at 50% 42%);transform:scale(var(--s2,1.18))}
+.m-ring{position:absolute;z-index:3;left:50%;top:42%;width:calc(var(--r2,0px) * 2);height:calc(var(--r2,0px) * 2);transform:translate(-50%,-50%);border-radius:50%;border:2.5px solid #e9c46f;box-shadow:0 0 18px #f3d58fcc,inset 0 0 14px #f3d58f99;opacity:var(--ring,0);pointer-events:none}
+.m-glint{position:absolute;z-index:3;top:-20%;bottom:-20%;width:45%;left:-60%;background:linear-gradient(100deg,transparent,#fff7e4aa,transparent);transform:translateX(calc(var(--glint,0) * 380%)) skewX(-16deg);pointer-events:none}
+.moments-words{position:relative;height:96px;width:100%;margin-top:3.5svh}
+.m-line{position:absolute;inset:0 0 auto;margin:0;font:italic clamp(28px,7.5vw,36px)/1.1 var(--serif);color:#865b49;opacity:0;transform:translateY(14px)}
+.m-line-1{opacity:var(--l1,0);transform:translateY(calc((1 - var(--l1,0)) * 14px))}
+.m-line-2{opacity:var(--l2,0);transform:translateY(calc((1 - var(--l2,0)) * 14px))}
+.m-names{position:absolute;inset:44px 0 auto;margin:0;font:clamp(40px,11vw,52px)/1 "Great Vibes",var(--script);color:var(--clay);opacity:var(--nm,0);transform:translateY(calc((1 - var(--nm,0)) * 12px))}
+.m-names i{font:italic 22px var(--serif);color:var(--sage);padding:0 6px}
+.moments-cue{position:absolute;bottom:22px;font-size:9px;letter-spacing:.24em;color:var(--sage);opacity:calc(var(--enter,0) * (1 - var(--nm,0)))}
+@media(prefers-reduced-motion:reduce){
+  .moments{height:auto}.moments-stage{position:relative;height:auto;padding:70px 18px}
+  .moments-frame,.moments-eyebrow,.m-line-2,.m-names{opacity:1!important;transform:none!important}
+  .m-photo{transform:none!important}.m-photo-2{clip-path:none!important}.m-ring,.m-glint,.m-line-1,.moments-cue{display:none}
+}
