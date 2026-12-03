@@ -342,3 +342,34 @@ function drawRings(now) {
 reduceMotion.addEventListener?.('change', () => {
   if (reduceMotion.matches) setJoined(true);
 });
+
+// ---------------------------------------------------------------------------
+// Save-the-date poster: play the entrance when it scrolls into view, and
+// move the background and the couple at slightly different speeds.
+// ---------------------------------------------------------------------------
+const poster = document.querySelector('#poster');
+if (poster) {
+  new IntersectionObserver((entries, obs) => {
+    if (entries[0].isIntersecting) {
+      poster.classList.add('is-in');
+      obs.disconnect();
+    }
+  }, { threshold: .35 }).observe(poster);
+
+  let posterQueued = false;
+  const drawPoster = () => {
+    posterQueued = false;
+    if (reduceMotion.matches) return;
+    const r = poster.getBoundingClientRect();
+    const vh = window.innerHeight;
+    if (r.bottom < 0 || r.top > vh) return;
+    const centre = (r.top + r.height / 2 - vh / 2) / vh; // 0 when centred
+    poster.style.setProperty('--py', clamp(centre, -1, 1).toFixed(3));
+  };
+  const queuePoster = () => {
+    if (!posterQueued) { posterQueued = true; requestAnimationFrame(drawPoster); }
+  };
+  window.addEventListener('scroll', queuePoster, { passive: true });
+  window.addEventListener('resize', queuePoster);
+  queuePoster();
+}
