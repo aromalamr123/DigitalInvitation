@@ -133,32 +133,39 @@ body.rings-joined .float-ring{opacity:0;transition-duration:.25s}
 .rings-journey .ring-caption{margin-top:6svh;opacity:0;transition:opacity .8s ease .5s}
 .rings-joined .ring-caption{opacity:1}
 
-/* ---------- Our little moments: a pinned arched window, driven by scroll ----------
-   --enter  0→1  the first photo rises into the frame
-   --p      0→1  progress through the whole section (set by script.js) */
-.moments{position:relative;height:320svh;background:linear-gradient(180deg,#e2c6b8 0,#f1e2d6 14%,#f6ece2 50%,#efe0d4 100%)}
-.moments-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px}
-.moments-floral{position:absolute;pointer-events:none;opacity:.28}
-.moments-floral-tr{top:-10px;right:-14px;width:min(46vw,250px);transform:translateY(calc(var(--p,0) * -40px))}
-.moments-floral-bl{bottom:-10px;left:-14px;width:min(42vw,230px);transform:translateY(calc(var(--p,0) * 40px))}
-.moments-eyebrow{margin:0 0 3svh;opacity:var(--enter,0);letter-spacing:.3em}
-.moments-frame{--fw:min(76vw,340px,calc(58svh * .75));position:relative;width:var(--fw);aspect-ratio:3/4;flex:none;border-radius:999px 999px 18px 18px;padding:7px;background:#fffaf2;box-shadow:0 26px 50px #6b4a3a33,0 3px 10px #6b4a3a1f;outline:1px solid #d6bfa6;opacity:var(--enter,0);transform:translateY(calc((1 - var(--enter,0)) * 70px)) scale(calc(.86 + var(--enter,0) * .14))}
-.moments-frame:after{content:"";position:absolute;inset:13px;border:1px solid #f1dfb8;border-radius:999px 999px 10px 10px;pointer-events:none;z-index:4}
-.moments-window{position:relative;width:100%;height:100%;overflow:hidden;border-radius:999px 999px 12px 12px;background:#efe2d6;isolation:isolate}
-.m-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;will-change:transform,clip-path}
-.m-photo-1{transform:scale(var(--s1,1.3)) translateY(var(--y1,0%))}
-.m-photo-2{z-index:2;clip-path:circle(var(--r2,0px) at 50% 42%);transform:scale(var(--s2,1.18))}
-.m-ring{position:absolute;z-index:3;left:50%;top:42%;width:calc(var(--r2,0px) * 2);height:calc(var(--r2,0px) * 2);transform:translate(-50%,-50%);border-radius:50%;border:2.5px solid #e9c46f;box-shadow:0 0 18px #f3d58fcc,inset 0 0 14px #f3d58f99;opacity:var(--ring,0);pointer-events:none}
-.m-glint{position:absolute;z-index:3;top:-20%;bottom:-20%;width:45%;left:-60%;background:linear-gradient(100deg,transparent,#fff7e4aa,transparent);transform:translateX(calc(var(--glint,0) * 380%)) skewX(-16deg);pointer-events:none}
-.moments-words{position:relative;height:96px;width:100%;margin-top:3.5svh}
-.m-line{position:absolute;inset:0 0 auto;margin:0;font:italic clamp(28px,7.5vw,36px)/1.1 var(--serif);color:#865b49;opacity:0;transform:translateY(14px)}
-.m-line-1{opacity:var(--l1,0);transform:translateY(calc((1 - var(--l1,0)) * 14px))}
-.m-line-2{opacity:var(--l2,0);transform:translateY(calc((1 - var(--l2,0)) * 14px))}
-.m-names{position:absolute;inset:44px 0 auto;margin:0;font:clamp(40px,11vw,52px)/1 "Great Vibes",var(--script);color:var(--clay);opacity:var(--nm,0);transform:translateY(calc((1 - var(--nm,0)) * 12px))}
-.m-names i{font:italic 22px var(--serif);color:var(--sage);padding:0 6px}
-.moments-cue{position:absolute;bottom:22px;font-size:9px;letter-spacing:.24em;color:var(--sage);opacity:calc(var(--enter,0) * (1 - var(--nm,0)))}
-@media(prefers-reduced-motion:reduce){
-  .moments{height:auto}.moments-stage{position:relative;height:auto;padding:70px 18px}
-  .moments-frame,.moments-eyebrow,.m-line-2,.m-names{opacity:1!important;transform:none!important}
-  .m-photo{transform:none!important}.m-photo-2{clip-path:none!important}.m-ring,.m-glint,.m-line-1,.moments-cue{display:none}
-}
+
+/* ---------- Save-the-date poster: double exposure, light leak, couple in front ----------
+   .is-in is added when the poster scrolls into view; --py (−1…1) drives a gentle parallax */
+.poster{position:relative;height:100svh;min-height:640px;max-height:1000px;overflow:hidden;background:#f6eee4;isolation:isolate;text-align:center}
+.poster-bg{position:absolute;inset:0 0 14%;translate:0 calc(var(--py,0) * -28px);-webkit-mask-image:linear-gradient(180deg,#000 0,#000 46%,transparent 96%);mask-image:linear-gradient(180deg,#000 0,#000 46%,transparent 96%)}
+.poster-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:saturate(.88) brightness(1.05) sepia(.08);opacity:0;transform:scale(1.18);transition:opacity 2.2s ease,transform 3.2s cubic-bezier(.2,.7,.2,1)}
+.poster-shade{position:absolute;inset:0 0 auto;height:42%;background:linear-gradient(180deg,#3a2a20a6,#3a2a2040 55%,transparent);pointer-events:none}
+.poster-leak{position:absolute;inset:-10%;background:radial-gradient(circle at 86% 14%,#fff1c8e6 0,#ffd99a80 14%,#ffd99a00 42%);mix-blend-mode:screen;pointer-events:none;opacity:0;transition:opacity 2s ease .6s;animation:leak-drift 9s ease-in-out infinite alternate}
+.poster-glow{position:absolute;inset:0;background:radial-gradient(ellipse 85% 48% at 50% 80%,#fffaf0f5 0,#fff8ecd9 34%,#fff8ec66 58%,#fff8ec00 80%);pointer-events:none}
+.poster-dust i{position:absolute;bottom:-10px;animation-play-state:paused;width:4px;height:4px;border-radius:50%;background:#ffe7ae;box-shadow:0 0 8px 2px #ffd98a99;opacity:0;animation:dust-rise 9s linear infinite paused}
+.poster-dust i:nth-child(1){left:8%;animation-delay:0s}.poster-dust i:nth-child(2){left:18%;animation-delay:-2.2s;width:3px;height:3px}
+.poster-dust i:nth-child(3){left:27%;animation-delay:-5.1s}.poster-dust i:nth-child(4){left:36%;animation-delay:-1.4s;width:2px;height:2px}
+.poster-dust i:nth-child(5){left:46%;animation-delay:-6.6s}.poster-dust i:nth-child(6){left:55%;animation-delay:-3.3s;width:3px;height:3px}
+.poster-dust i:nth-child(7){left:63%;animation-delay:-7.9s}.poster-dust i:nth-child(8){left:71%;animation-delay:-.7s;width:2px;height:2px}
+.poster-dust i:nth-child(9){left:79%;animation-delay:-4.4s}.poster-dust i:nth-child(10){left:87%;animation-delay:-8.4s;width:3px;height:3px}
+.poster-dust i:nth-child(11){left:93%;animation-delay:-2.9s}.poster-dust i:nth-child(12){left:4%;animation-delay:-6.1s;width:2px;height:2px}
+.poster-title{position:absolute;z-index:3;left:0;right:0;top:max(6svh,40px);padding:0 16px;color:#fffdf8;text-shadow:0 2px 14px #2a1c1466}
+.poster-names{margin:0;font:400 clamp(52px,15vw,78px)/1 "Great Vibes",var(--script)}
+.poster-names span,.poster-names i{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(10px);transition:opacity 1.4s ease,filter 1.4s ease,transform 1.4s ease}
+.poster-names i{font:italic 30px var(--serif);padding:0 4px;vertical-align:.25em}
+.poster-names span:first-child{transition-delay:.5s}.poster-names i{transition-delay:.75s}.poster-names span:last-child{transition-delay:1s}
+.poster-std{margin:14px 0 0;font:600 clamp(17px,4.6vw,22px) var(--serif);letter-spacing:.24em;opacity:0;transition:opacity 1.2s ease 1.35s}
+.poster-date{margin:4px 0 0;font:500 clamp(26px,7vw,34px) var(--serif);letter-spacing:.12em;opacity:0;transition:opacity 1.2s ease 1.6s}
+.poster-couple{position:absolute;z-index:2;left:50%;bottom:11%;height:min(36svh,340px);width:auto;max-width:72vw;object-fit:contain;translate:-50% calc(var(--py,0) * 16px);-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 99%);mask-image:linear-gradient(180deg,#000 72%,transparent 99%);filter:drop-shadow(0 10px 22px #6b4a3a2e);opacity:0;transform:translateY(46px);transition:opacity 1.5s ease .8s,transform 1.8s cubic-bezier(.2,.8,.2,1) .8s}
+.poster-tag{position:absolute;z-index:3;left:0;right:0;bottom:max(5svh,28px);margin:0;font:500 12px var(--sans);letter-spacing:1.1em;padding-left:.5em;color:#4f3a30;opacity:0;transition:opacity 1.6s ease 1.8s,letter-spacing 2.2s cubic-bezier(.2,.8,.2,1) 1.8s}
+.poster.is-in .poster-bg img{opacity:.9;transform:scale(1)}
+.poster.is-in .poster-leak{opacity:1}
+.poster.is-in .poster-names span,.poster.is-in .poster-names i{opacity:1;filter:none;transform:none}
+.poster.is-in .poster-std,.poster.is-in .poster-date{opacity:1}
+.poster.is-in .poster-couple{opacity:1;transform:none}
+.poster.is-in .poster-tag{opacity:1;letter-spacing:.5em}
+.poster.is-in .poster-dust i{animation-play-state:running}
+@keyframes leak-drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-4%,3%) scale(1.08)}}
+@keyframes dust-rise{0%{transform:translateY(0) translateX(0);opacity:0}12%{opacity:.9}100%{transform:translateY(-90svh) translateX(18px);opacity:0}}
+@media(min-width:700px){.poster-bg img{object-position:50% 24%}}
+@media(prefers-reduced-motion:reduce){.poster *{transition:none!important;animation:none!important}.poster-bg img{opacity:.94;transform:none}.poster-leak,.poster-std,.poster-date,.poster-couple,.poster-tag{opacity:1}.poster-names span,.poster-names i{opacity:1;filter:none;transform:none}.poster-couple{transform:none}.poster-tag{letter-spacing:.5em}}

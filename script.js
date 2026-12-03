@@ -344,54 +344,32 @@ reduceMotion.addEventListener?.('change', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Our little moments
-// The section is three screens tall; its stage stays pinned while guests
-// scroll. The first photo rises into the arched window and drifts slowly,
-// then a ring of gold light opens from the centre to reveal the second photo,
-// and the words "Two hearts", "One promise" and the couple's names follow.
+// Save-the-date poster: play the entrance when it scrolls into view, and
+// move the background and the couple at slightly different speeds.
 // ---------------------------------------------------------------------------
-const moments = document.querySelector('#moments');
-const momentsWindow = document.querySelector('.moments-window');
-const smooth = (t) => t * t * (3 - 2 * t);
-const span = (p, a, b) => smooth(clamp((p - a) / (b - a)));
-let momentsQueued = false;
+const poster = document.querySelector('#poster');
+if (poster) {
+  new IntersectionObserver((entries, obs) => {
+    if (entries[0].isIntersecting) {
+      poster.classList.add('is-in');
+      obs.disconnect();
+    }
+  }, { threshold: .35 }).observe(poster);
 
-function drawMoments() {
-  momentsQueued = false;
-  if (!moments || reduceMotion.matches) return;
-  const rect = moments.getBoundingClientRect();
-  const vh = window.innerHeight;
-  if (rect.bottom < 0 || rect.top > vh) return;
-  const travel = Math.max(1, rect.height - vh);
-  // Start the entrance a little before the stage pins.
-  const p = clamp(-rect.top / travel);
-  const enter = span(-rect.top, -vh * .55, travel * .1);
-
-  const w = momentsWindow.clientWidth;
-  const h = momentsWindow.clientHeight;
-  const reveal = span(p, .44, .64);
-  const radius = reveal * Math.hypot(w * .5, h * .58) * 1.03;
-
-  const set = (name, value) => moments.style.setProperty(name, value);
-  set('--p', p.toFixed(4));
-  set('--enter', enter.toFixed(4));
-  set('--s1', (1.3 - .22 * span(p, 0, .46)).toFixed(4));
-  set('--y1', `${(-3 * p).toFixed(3)}%`);
-  set('--l1', (span(p, .12, .22) * (1 - span(p, .38, .46))).toFixed(4));
-  set('--r2', `${radius.toFixed(1)}px`);
-  set('--ring', (Math.sin(Math.PI * reveal) * .95).toFixed(4));
-  set('--s2', (1.18 - .14 * span(p, .44, .9)).toFixed(4));
-  set('--l2', span(p, .62, .7).toFixed(4));
-  set('--nm', span(p, .74, .84).toFixed(4));
-  set('--glint', span(p, .84, .97).toFixed(4));
+  let posterQueued = false;
+  const drawPoster = () => {
+    posterQueued = false;
+    if (reduceMotion.matches) return;
+    const r = poster.getBoundingClientRect();
+    const vh = window.innerHeight;
+    if (r.bottom < 0 || r.top > vh) return;
+    const centre = (r.top + r.height / 2 - vh / 2) / vh; // 0 when centred
+    poster.style.setProperty('--py', clamp(centre, -1, 1).toFixed(3));
+  };
+  const queuePoster = () => {
+    if (!posterQueued) { posterQueued = true; requestAnimationFrame(drawPoster); }
+  };
+  window.addEventListener('scroll', queuePoster, { passive: true });
+  window.addEventListener('resize', queuePoster);
+  queuePoster();
 }
-
-function queueMoments() {
-  if (momentsQueued) return;
-  momentsQueued = true;
-  requestAnimationFrame(drawMoments);
-}
-
-window.addEventListener('scroll', queueMoments, { passive: true });
-window.addEventListener('resize', queueMoments);
-queueMoments();
