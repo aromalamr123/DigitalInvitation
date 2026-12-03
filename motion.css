@@ -126,3 +126,8 @@ body.rings-joined .float-ring{opacity:0;transition-duration:.25s}
 .hosts{margin-bottom:0}
 .hosts-small{margin-top:18px}
 .opener-hint{color:#8d5644;font-weight:500}
+
+/* Realistic ribbon is drawn on a canvas (ribbon.js); the old SVG bow stays hidden */
+.ribbon .band,.ribbon .bow{display:none}
+.ribbon-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:21;pointer-events:none;opacity:0;animation:ribbon-fade 1s ease 2s forwards}
+@keyframes ribbon-fade{to{opacity:1}}

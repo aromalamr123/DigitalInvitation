@@ -63,7 +63,6 @@ function scatterPetals(count = 26) {
 // The bow slips loose, the ribbon falls away and the gatefold swings open.
 const ribbon = document.querySelector('#ribbon');
 let untied = false;
-let pullStart = null;
 
 // Mobile browsers only allow audio to start on a tap or finger-lift, so this
 // is called again when the finger lifts after a pull.
@@ -81,11 +80,10 @@ function startMusic() {
 function openInvitation() {
   if (untied) return;
   untied = true;
-  ribbon.style.setProperty('--pull', '0px');
   intro.classList.add('is-untying');
   startMusic();
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const untieTime = reduce ? 150 : 1450;
+  const untieTime = reduce ? 150 : 700; // gates open while the ribbon falls
   window.setTimeout(() => {
     intro.classList.add('is-opening');
     scatterPetals();
@@ -101,34 +99,17 @@ function openInvitation() {
   }, untieTime + 1950);
 }
 
-openButton.addEventListener('pointerdown', (event) => {
-  if (untied) return;
-  pullStart = event.clientY;
-  openButton.setPointerCapture?.(event.pointerId);
-});
-openButton.addEventListener('pointermove', (event) => {
-  if (pullStart === null || untied) return;
-  const pull = Math.max(0, event.clientY - pullStart);
-  ribbon.style.setProperty('--pull', `${Math.min(pull * .5, 22)}px`);
-  if (pull > 40) {
-    pullStart = null;
-    openInvitation();
-  }
-});
-const endPull = () => {
-  if (pullStart === null) {
-    if (untied) startMusic();
-    return;
-  }
-  pullStart = null;
-  openInvitation(); // a simple tap unties it too
-};
-openButton.addEventListener('pointerup', endPull);
-openButton.addEventListener('pointercancel', () => {
-  pullStart = null;
-  ribbon.style.setProperty('--pull', '0px');
-});
-openButton.addEventListener('click', openInvitation); // keyboard (Enter / Space)
+// The satin ribbon (ribbon.js) handles pulling, tapping and the fall itself,
+// and calls openInvitation the moment the bow comes loose.
+const ribbonCanvas = document.querySelector('#ribbon-canvas');
+if (window.SatinRibbon && ribbonCanvas) {
+  new window.SatinRibbon({ canvas: ribbonCanvas, anchor: ribbon, handle: openButton, onUntie: openInvitation });
+} else {
+  openButton.addEventListener('click', openInvitation);
+}
+// Mobile browsers only allow audio on a tap or finger-lift, so try again then.
+openButton.addEventListener('pointerup', startMusic);
+openButton.addEventListener('click', startMusic);
 
 // The card can be scratched with a finger or mouse; the button and Enter key
 // provide the same reveal for guests who prefer not to use a scratch gesture.
