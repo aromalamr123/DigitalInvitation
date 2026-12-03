@@ -342,3 +342,36 @@ function drawRings(now) {
 reduceMotion.addEventListener?.('change', () => {
   if (reduceMotion.matches) setJoined(true);
 });
+
+// ---------------------------------------------------------------------------
+// Couple photos: tap (or Enter / Space) to bring the back photo to the front.
+// ---------------------------------------------------------------------------
+const gallery = document.querySelector('#couple-gallery');
+let shuffling = false;
+
+function swapPhotos() {
+  if (!gallery || shuffling) return;
+  const front = gallery.querySelector('.is-front');
+  const back = gallery.querySelector('.is-back');
+  shuffling = true;
+  front.classList.add('is-leaving');          // slide the front photo aside...
+  window.setTimeout(() => {
+    gallery.classList.add('is-settling');
+    front.classList.remove('is-front', 'is-leaving');
+    front.classList.add('is-back');           // ...tuck it behind
+    back.classList.remove('is-back');
+    back.classList.add('is-front');           // and bring the other forward
+    window.setTimeout(() => {
+      gallery.classList.remove('is-settling');
+      shuffling = false;
+    }, 900);
+  }, 380);
+}
+
+gallery?.addEventListener('click', swapPhotos);
+gallery?.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    swapPhotos();
+  }
+});
