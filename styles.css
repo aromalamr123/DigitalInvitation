@@ -28,3 +28,4 @@
 .compliments{font:italic 15px var(--serif);color:var(--muted);margin:0 0 20px}
 .compliments b{font-style:normal;font-weight:500;color:var(--ink)}
 @media(max-width:550px){.hero-frame{min-height:640px}.nav a{font-size:8px;letter-spacing:.14em}}
+.hero-time{margin:20px 0 4px}
